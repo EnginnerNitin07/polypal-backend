@@ -1,0 +1,15 @@
+version: '3.8'
+
+services:
+  polypal-db:
+    image: mongo:latest
+    container_name: polypal-mongodb
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+    environment:
+      MONGO_INITDB_DATABASE: polypal
+
+volumes:
+  mongo_data:
